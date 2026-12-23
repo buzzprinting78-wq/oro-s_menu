@@ -1,0 +1,31 @@
+:root{--green:#22301c;--cream:#eadfc6;--paper:#faf5e9;--gold:#b08d4f}
+body{background:var(--paper) radial-gradient(#b08d4f30 1px,transparent 1.5px) 0 0/22px 22px}
+h2,.item>span{font-family:'El Messiri',Tajawal,sans-serif}
+header{position:relative;border-radius:0;padding:54px 24px 40px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#3a4d2e,#1b2616 75%)}
+header::after{content:"";position:absolute;inset:14px;border:1px solid var(--gold);outline:1px solid #b08d4f66;outline-offset:-7px;border-radius:220px 220px 14px 14px;pointer-events:none}
+header h1{font-size:clamp(3.6rem,17vw,7rem);letter-spacing:.04em}
+header h1 small{color:var(--gold)}
+header .btn{position:relative;z-index:1;border:1px solid var(--gold)}
+.hero-art{display:flex;justify-content:center;align-items:flex-end;gap:8px;color:var(--cream);margin:0 auto 8px}
+.hero-art svg{width:clamp(64px,19vw,104px)}
+.hero-art svg:nth-child(2){width:clamp(112px,34vw,180px);color:var(--gold)}
+nav{background:#faf5e9f2;border-bottom:1px solid #b08d4f66}
+#tabs button{border-color:var(--gold)}
+main{column-gap:22px;padding-top:36px}
+section{position:relative;break-inside:auto;background:#fffaf0;border:1px solid var(--gold);outline:1px solid #b08d4f55;outline-offset:4px;border-radius:120px 120px 12px 12px;padding:18px 14px 12px;margin:0 4px 28px}
+.medal{display:block;width:92px;height:92px;margin:0 auto 6px;padding:12px;border-radius:50%;background:var(--green);color:var(--cream);border:3px double var(--gold)}
+.medal svg{width:100%;height:100%}
+h2{background:none;color:var(--green);font-size:1.6rem;break-after:avoid}
+h2::after{content:"✦";display:block;color:var(--gold);font-size:.8rem}
+.item{border-bottom:1px dotted var(--gold);break-inside:avoid}
+.item>span{font-size:1.08rem}
+.opts button{border-color:var(--gold);background:var(--paper)}
+.opts button.on,#basket{background:var(--green);color:var(--cream);border-color:var(--gold)}
+.btn{font-family:'El Messiri',Tajawal,sans-serif}
+dialog{border:1px solid var(--gold);background:var(--paper)}
+footer{border-top:4px double var(--gold)}
+.steam{stroke-dasharray:14 8}
+@keyframes steam{to{stroke-dashoffset:-44}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:no-preference){.steam{animation:steam 2.4s linear infinite}.hero-art svg{animation:bob 5s ease-in-out infinite}.hero-art svg:nth-child(3){animation-delay:1.4s}}
+@media(max-width:600px){section{border-radius:90px 90px 12px 12px}}
