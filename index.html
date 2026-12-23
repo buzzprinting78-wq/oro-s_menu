@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oro's Cafe &amp; Restaurant | المنيو</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Dancing+Script:wght@600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 lang="en" dir="ltr">ORO’S<small>CAFE &amp; RESTAURANT</small></h1>
+  <p class="tag" lang="en" dir="ltr">where every flavor tells a story</p>
+  <a class="btn" href="#menu">اطلب دلوقتي</a>
+</header>
+<nav><input id="search" type="search" placeholder="دوّر على صنف…" aria-label="بحث"><div id="tabs"></div></nav>
+<main id="menu"></main>
+<footer>
+  <p lang="en" dir="ltr">Follow us: oroscaferestaurant</p>
+  <p>تطوير: هادي محمد · <a href="https://wa.me/201029379363" target="_blank" rel="noopener">واتساب</a></p>
+</footer>
+<button id="basket" aria-label="السلة">🛒<span id="count"></span></button>
+<dialog id="cart"><div class="head"><h2>طلبك</h2><button data-close>إغلاق</button></div>
+  <ul id="lines"></ul><p id="total"></p><button class="btn" id="go">إتمام الطلب</button></dialog>
+<dialog id="checkout"><div class="head"><h2>بيانات الأوردر</h2><button data-close>إغلاق</button></div>
+  <form id="form">
+    <label>الاسم<input name="name" required autocomplete="name"></label>
+    <label>رقم الموبايل<input name="phone" type="tel" required autocomplete="tel"></label>
+    <label>طريقة الاستلام<select name="type"><option value="delivery">توصيل</option><option value="pickup">استلام من المطعم</option></select></label>
+    <label id="addr">العنوان بالتفصيل<textarea name="address" rows="2" required></textarea></label>
+    <label>ملاحظات (اختياري)<textarea name="notes" rows="2" placeholder="مثلاً: اختيارات البوكس"></textarea></label>
+    <button class="btn" id="send">تأكيد الطلب</button>
+  </form></dialog>
+<dialog id="done"></dialog>
+<div id="toast" popover="manual" role="alert"></div>
+<script src="script.js"></script>
+</body>
+</html>

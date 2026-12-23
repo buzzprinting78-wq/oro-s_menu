@@ -1,0 +1,50 @@
+:root{--green:#283821;--cream:#e5d6b9;--paper:#f3ead8}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:125px;scrollbar-color:var(--green) var(--cream);overflow-x:clip}
+body{background:var(--cream);color:var(--green);font:500 16px/1.6 Tajawal,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+[hidden]{display:none!important}
+header{background:var(--green);color:var(--cream);text-align:center;padding:64px 18px 48px;border-radius:0 0 50% 50%/0 0 48px 48px}
+h1{font:400 clamp(4rem,20vw,8rem)/1 Marcellus,serif}
+h1 small{display:block;font-size:.9rem;letter-spacing:.25em;margin-top:10px}
+.tag{font:600 1.5rem 'Dancing Script',cursive;margin:14px 0}
+header .btn{background:var(--cream);color:var(--green);max-width:220px;margin:auto}
+nav{position:sticky;top:0;z-index:2;background:var(--cream);padding:10px 12px 6px}
+#search{display:block;width:min(100%,700px);margin:auto;padding:9px 16px;border-radius:30px;border:1px solid var(--green);background:var(--paper)}
+#tabs{display:flex;gap:8px;overflow-x:auto;max-width:1000px;margin:8px auto 0;padding:3px}
+#tabs button{white-space:nowrap;padding:5px 14px;border-radius:30px;border:1px solid var(--green)}
+#tabs button[aria-pressed=true]{background:var(--green);color:var(--cream)}
+main{max-width:1000px;margin:auto;padding:4px 12px;columns:2 400px;column-gap:16px}
+section{break-inside:avoid-column;background:var(--paper);border-radius:18px;padding:14px;margin-top:16px}
+h2{background:var(--green);color:var(--cream);border-radius:10px;text-align:center;font-size:1.35rem;padding:4px}
+.note{text-align:center;font-size:.85rem;margin-top:6px}
+.item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:10px 0;border-bottom:1px dashed #28382155}
+.item>span{flex:1 1 180px;font-weight:700}
+small{display:block;font-weight:400;font-size:.82rem;opacity:.8;line-height:1.5}
+.opts{display:flex;gap:6px;margin-inline-start:auto}
+.opts button{border:1px solid var(--green);border-radius:30px;padding:6px 12px;min-height:40px;font-weight:700;white-space:nowrap}
+.opts button.on{background:var(--green);color:var(--cream)}
+footer{background:var(--green);color:var(--cream);text-align:center;padding:22px 14px 92px;margin-top:28px}
+footer a{color:inherit}
+#basket{position:fixed;bottom:16px;left:16px;z-index:5;width:58px;height:58px;border-radius:50%;background:var(--green);border:2px solid var(--cream);font-size:1.5rem;box-shadow:0 6px 18px #0005}
+#count{position:absolute;top:-4px;right:-4px;min-width:24px;border-radius:12px;background:#fff;color:var(--green);font-size:.9rem;font-weight:700}
+#count:empty{display:none}
+dialog{width:min(94vw,480px);max-height:90vh;margin:auto;border:0;border-radius:18px;padding:18px;overflow:auto;background:var(--paper);color:var(--green)}
+dialog::backdrop{background:#000a}
+.head,#lines li{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#lines{list-style:none;padding:0}
+#lines li{padding:8px 0;border-bottom:1px dashed #28382155}
+#lines li>span:first-child{flex:1}
+#lines li button{width:34px;height:34px;border:1px solid var(--green);border-radius:50%}
+#lines select{display:block;width:auto;padding:2px 8px}
+#total{font-weight:700;font-size:1.2rem;margin-top:10px}
+label{display:block;margin-top:10px;font-weight:700}
+input,select,textarea{width:100%;padding:9px;border:1px solid #28382166;border-radius:8px;background:#fff}
+.btn{display:block;width:100%;margin-top:12px;padding:12px;border-radius:30px;background:var(--green);color:var(--cream);text-align:center;text-decoration:none;font-weight:700}
+#done{text-align:center}
+#toast{position:fixed;inset:14px 14px auto;margin:0 auto;max-width:420px;height:fit-content;border:0;border-radius:12px;padding:13px 18px;color:#fff;font-weight:700;text-align:center}
+#toast.ok{background:#177a3e}#toast.bad{background:#b3161d}
+@media(max-width:600px){main{columns:1}dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:no-preference){header>*{animation:rise .6s backwards}header>:nth-child(2){animation-delay:.15s}header>:nth-child(3){animation-delay:.3s}dialog[open]{animation:rise .3s}}
