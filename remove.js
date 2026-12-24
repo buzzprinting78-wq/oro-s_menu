@@ -35,6 +35,18 @@ fillSheet = () => {
   });
 };
 
+// الضغط على الخلفية الغامقة يقفل النافذة
+["sheet", "cart", "done"].forEach(id => {
+  const box = $(id);
+  const isOutside = e => {
+    const r = box.getBoundingClientRect();
+    return e.target === box && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+  };
+  let startedOutside = false;
+  box.addEventListener("pointerdown", e => { startedOutside = isOutside(e); });
+  box.addEventListener("click", e => { if (startedOutside && isOutside(e)) box.close(); });
+});
+
 // المستمع بمرحلة capture عشان ضغط الأزرار ما يفتحش نافذة التفاصيل
 $("menu").addEventListener("click", e => {
   const b = e.target.closest("[data-row]");
