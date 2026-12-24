@@ -1,33 +1,51 @@
-// إلغاء اختيار الصنف من المنيو نفسه
+// إلغاء الصنف من الكارت， وشريط أقسام بيتسحب
 document.head.insertAdjacentHTML("beforeend", `<style>
-.minus-row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-.minus-row button{min-height:36px;padding:2px 16px;border:1px solid var(--green);border-radius:30px;font-weight:700;font-size:.9rem}
-.minus-row button:hover{background:var(--green);color:var(--cream)}
+body main .item em .cancel{order:3;margin-inline-start:4px;width:36px;height:36px;border-radius:50%;background:#8c2f22;color:#fff;font:700 1rem Tajawal,sans-serif}
+#tabs{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--green) transparent;cursor:grab}
+#tabs button{flex:none}
 </style>`);
 
-function addMinus() {
-  $("menu").querySelectorAll(".item").forEach(item => {
-    const picked = rowOf(item.dataset.open).vars.filter(v => cart[v.id]);
-    if (!picked.length) return;
-    const row = document.createElement("div");
-    row.className = "minus-row";
-    // زرار لكل حجم مختار، عشان العميل يشيل الحجم اللي يقصده
-    picked.forEach(v => {
-      const b = document.createElement("button");
-      b.textContent = `− شيل واحد${v.size ? ` ${v.size}` : ""} (${cart[v.id].q})`;
-      b.onclick = e => {
-        e.stopPropagation(); // عشان تفاصيل الصنف ما تفتحش
-        if (--cart[v.id].q < 1) delete cart[v.id];
-        save();
-        render();
-      };
-      b.onkeydown = e => e.stopPropagation();
-      row.append(b);
-    });
-    item.append(row);
+function addCancel() {
+  $("menu").querySelectorAll(".item.on").forEach(item => {
+    const name = item.querySelector(":scope > span").firstChild.textContent;
+    item.querySelector("em").insertAdjacentHTML("beforeend", `<button class="cancel" data-cancel="${item.dataset.open}" aria-label="إلغاء ${name}" title="إلغاء الصنف">✕</button>`);
   });
 }
-const renderWithoutMinus = render;
-render = () => { renderWithoutMinus(); addMinus(); };
+const renderBeforeCancel = render;
+render = () => { renderBeforeCancel(); addCancel(); };
 $("search").oninput = render;
-addMinus();
+
+// يشيل كل أحجام الصنف من السلة؛ المستمع بمرحلة capture عشان نافذة التفاصيل ما تفتحش
+function cancel(e) {
+  const b = e.target.closest("[data-cancel]");
+  if (!b) return;
+  e.stopPropagation();
+  if (e.type === "keydown") { if (e.key !== "Enter") return; e.preventDefault(); }
+  rowOf(b.dataset.cancel).vars.forEach(v => delete cart[v.id]);
+  save();
+  render();
+}
+$("menu").addEventListener("click", cancel, true);
+$("menu").addEventListener("keydown", cancel, true);
+
+// عجلة الماوس والسحب يحركوا شريط الأقسام
+const bar = $("tabs");
+bar.addEventListener("wheel", e => {
+  if (bar.scrollWidth <= bar.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  e.preventDefault();
+  bar.scrollLeft -= e.deltaY;
+}, { passive: false });
+let startX = null, startScroll = 0, dragged = false;
+bar.addEventListener("pointerdown", e => {
+  if (e.pointerType !== "mouse") return;
+  startX = e.clientX; startScroll = bar.scrollLeft; dragged = false;
+});
+addEventListener("pointermove", e => {
+  if (startX === null) return;
+  if (Math.abs(e.clientX - startX) > 5) dragged = true;
+  if (dragged) bar.scrollLeft = startScroll - (e.clientX - startX);
+});
+addEventListener("pointerup", () => { startX = null; });
+// بعد السحب ما نعتبرش إفلات الماوس ضغطة على قسم
+bar.addEventListener("click", e => { if (dragged) { e.stopPropagation(); dragged = false; } }, true);
+render();
